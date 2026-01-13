@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rajgir Tourism | Spiritual & Historical Heart of Bihar</title>
+    <meta name="description" content="Explore Rajgir, Bihar - ancient ruins, sacred temples, and breathtaking landscapes. Complete tourism guide with attractions, accommodations, and travel tips.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
@@ -487,6 +488,36 @@
                 margin-bottom: 20px;
             }
         }
+        
+        /* Setup Guide */
+        .setup-guide {
+            background-color: #f0f8ff;
+            border-left: 4px solid var(--primary);
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .setup-guide h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .setup-guide ol {
+            margin-left: 20px;
+        }
+        
+        .setup-guide li {
+            margin-bottom: 10px;
+        }
+        
+        .code {
+            background-color: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
     </style>
 </head>
 <body>
@@ -521,6 +552,16 @@
             <h1>Discover Rajgir: Where History Meets Spirituality</h1>
             <p>Explore ancient ruins, sacred temples, and breathtaking landscapes in this historic city of Bihar. Walk in the footsteps of Buddha and Mahavira, and experience the rich cultural heritage of one of India's most significant pilgrimage sites.</p>
             <a href="#attractions" class="cta-button">Explore Rajgir</a>
+            
+            <div class="setup-guide">
+                <h3><i class="fas fa-exclamation-circle"></i> GitHub Pages Setup Required</h3>
+                <p>To fix HTTPS errors for rajgirtourism.in:</p>
+                <ol>
+                    <li>Add DNS records at your domain registrar</li>
+                    <li>In GitHub Pages settings, add custom domain: <span class="code">rajgirtourism.in</span></li>
+                    <li>Wait 24-48 hours for DNS propagation</li>
+                </ol>
+            </div>
         </div>
     </section>
 
@@ -697,6 +738,7 @@
             
             <div class="copyright">
                 <p>&copy; 2023 Rajgir Tourism. All Rights Reserved. | Designed for the promotion of tourism in Rajgir, Bihar</p>
+                <p style="margin-top: 10px; font-size: 0.8rem;">For GitHub Pages setup help, check DNS configuration at your domain registrar.</p>
             </div>
         </div>
     </footer>
@@ -749,6 +791,25 @@
                 header.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
             }
         });
+        
+        // GitHub Pages setup guide
+        console.log('=========================================');
+        console.log('GitHub Pages Setup Instructions:');
+        console.log('=========================================');
+        console.log('1. Create a new repository on GitHub');
+        console.log('2. Upload index.html and CNAME file');
+        console.log('3. Go to Settings > Pages');
+        console.log('4. Set source to "main" branch');
+        console.log('5. Add custom domain: rajgirtourism.in');
+        console.log('6. Configure DNS at your domain registrar:');
+        console.log('   - Add A records pointing to:');
+        console.log('     185.199.108.153');
+        console.log('     185.199.109.153');
+        console.log('     185.199.110.153');
+        console.log('     185.199.111.153');
+        console.log('   - Add CNAME record: www → yourusername.github.io');
+        console.log('7. Wait 24-48 hours for DNS propagation');
+        console.log('=========================================');
     </script>
 </body>
 </html>
