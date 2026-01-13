@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajgir Tourism | Spiritual & Historical Heart of Bihar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2c5f2d;
+            --secondary: #ffcc00;
+            --accent: #8b4513;
+            --light: #f8f5f0;
+            --dark: #333;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: rgba(44, 95, 45, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            font-size: 28px;
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 17px;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--secondary);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.5)), 
+                        url('https://images.unsplash.com/photo-1593693399746-69c4d72d55fe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            color: var(--secondary);
+        }
+        
+        /* Section Styling */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-light {
+            background-color: var(--light);
+        }
+        
+        /* Attractions */
+        .attractions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .attraction-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            background-color: white;
+        }
+        
+        .attraction-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .attraction-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .attraction-content {
+            padding: 25px;
+        }
+        
+        .attraction-content h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .attraction-content p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+        
+        /* Travel Tips */
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .tip-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tip-icon {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        /* Accommodation */
+        .accommodation-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .accommodation-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .accommodation-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .accommodation-info {
+            padding: 20px;
+        }
+        
+        .accommodation-info h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .price {
+            color: var(--accent);
+            font-weight: 700;
+            margin: 10px 0;
+        }
+        
+        /* Gallery */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: var(--secondary);
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-column ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+        
+        .contact-info li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .contact-icon {
+            margin-right: 15px;
+            color: var(--secondary);
+            font-size: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 15px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .cta-button {
+                padding: 12px 25px;
+            }
+            
+            .attraction-card, .tip-card, .accommodation-card {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-mountain logo-icon"></i>
+                <div class="logo-text">Rajgir<span>Tourism</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#attractions">Attractions</a></li>
+                    <li><a href="#travel-tips">Travel Tips</a></li>
+                    <li><a href="#accommodation">Stay</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Discover Rajgir: Where History Meets Spirituality</h1>
+            <p>Explore ancient ruins, sacred temples, and breathtaking landscapes in this historic city of Bihar. Walk in the footsteps of Buddha and Mahavira, and experience the rich cultural heritage of one of India's most significant pilgrimage sites.</p>
+            <a href="#attractions" class="cta-button">Explore Rajgir</a>
+        </div>
+    </section>
+
+    <!-- Attractions Section -->
+    <section id="attractions">
+        <div class="container">
+            <h2 class="section-title">Top Attractions in Rajgir</h2>
+            <div class="attractions-grid">
+                <div class="attraction-card">
+                    <img src="https://images.unsplash.com/photo-1585506936724-fa0c19e4b0c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Vishwa Shanti Stupa" class="attraction-img">
+                    <div class="attraction-content">
+                        <h3>Vishwa Shanti Stupa</h3>
+                        <p>Also known as the Peace Pagoda, this white marble structure is one of the 80 peace pagodas built around the world by Japan. Located on Ratnagiri Hill, it offers panoramic views of Rajgir.</p>
+                        <a href="#" class="cta-button" style="padding: 10px 20px; font-size: 0.9rem;">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="attraction-card">
+                    <img src="https://images.unsplash.com/photo-1593693399746-69c4d72d55fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Griddhakuta Hill" class="attraction-img">
+                    <div class="attraction-content">
+                        <h3>Griddhakuta Hill (Vulture's Peak)</h3>
+                        <p>Sacred site where Buddha delivered many important sermons. The hill offers a challenging climb with breathtaking views and ancient ruins along the path.</p>
+                        <a href="#" class="cta-button" style="padding: 10px 20px; font-size: 0.9rem;">Learn More</a>
+                    </div>
+                </div>
+                
+                <div class="attraction-card">
+                    <img src="https://images.unsplash.com/photo-1564507004663-b6dfb3e2ede5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rajgir Hot Springs" class="attraction-img">
+                    <div class="attraction-content">
+                        <h3>Rajgir Hot Springs (Brahmakund)</h3>
+                        <p>Natural hot springs with medicinal properties, believed to have healing powers. These springs are surrounded by temples and are a major pilgrimage site.</p>
+                        <a href="#" class="cta-button" style="padding: 10px 20px; font-size: 0.9rem;">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Tips Section -->
+    <section id="travel-tips" class="section-light">
+        <div class="container">
+            <h2 class="section-title">Travel Tips & Information</h2>
+            <div class="tips-container">
+                <div class="tip-card">
+                    <i class="fas fa-calendar-alt tip-icon"></i>
+                    <h3>Best Time to Visit</h3>
+                    <p>October to March offers pleasant weather, ideal for exploring outdoor attractions and temples.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <i class="fas fa-map-signs tip-icon"></i>
+                    <h3>Getting Around</h3>
+                    <p>Auto-rickshaws, cycle rickshaws, and taxis are available. For hills, ropeway or walking is recommended.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <i class="fas fa-utensils tip-icon"></i>
+                    <h3>Local Cuisine</h3>
+                    <p>Try traditional Bihari dishes like Litti Chokha, Sattu Paratha, and local sweets.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <i class="fas fa-language tip-icon"></i>
+                    <h3>Language</h3>
+                    <p>Hindi is widely spoken. English is understood in hotels and tourist areas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accommodation Section -->
+    <section id="accommodation">
+        <div class="container">
+            <h2 class="section-title">Where to Stay</h2>
+            <div class="accommodation-container">
+                <div class="accommodation-card">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Hotel Rajgir Residency" class="accommodation-img">
+                    <div class="accommodation-info">
+                        <h3>Rajgir Residency</h3>
+                        <p>Comfortable accommodation with modern amenities, located close to major attractions.</p>
+                        <div class="price">From ₹2,500/night</div>
+                        <a href="#" class="cta-button" style="padding: 8px 20px; font-size: 0.9rem;">Book Now</a>
+                    </div>
+                </div>
+                
+                <div class="accommodation-card">
+                    <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Indo Hokke Hotel" class="accommodation-img">
+                    <div class="accommodation-info">
+                        <h3>Indo Hokke Hotel</h3>
+                        <p>Japanese-style hotel near Vishwa Shanti Stupa with beautiful garden views.</p>
+                        <div class="price">From ₹3,500/night</div>
+                        <a href="#" class="cta-button" style="padding: 8px 20px; font-size: 0.9rem;">Book Now</a>
+                    </div>
+                </div>
+                
+                <div class="accommodation-card">
+                    <img src="https://images.unsplash.com/photo-1564501049418-3c27787d01e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Yatri Niwas" class="accommodation-img">
+                    <div class="accommodation-info">
+                        <h3>Yatri Niwas</h3>
+                        <p>Budget-friendly option with basic amenities, ideal for pilgrims and backpackers.</p>
+                        <div class="price">From ₹800/night</div>
+                        <a href="#" class="cta-button" style="padding: 8px 20px; font-size: 0.9rem;">Book Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-light">
+        <div class="container">
+            <h2 class="section-title">Rajgir Through the Lens</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1585506936724-fa0c19e4b0c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Peace Pagoda">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1593693399746-69c4d72d55fe?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Griddhakuta Hill">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1564507004663-b6dfb3e2ede5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Hot Springs">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1591258374852-1cb7115b651a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Rajgir Landscape">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Contact -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Rajgir Tourism</h3>
+                    <p>Discover the spiritual and historical wonders of Rajgir, an important pilgrimage site for Buddhists, Jains, and Hindus alike.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#attractions">Attractions</a></li>
+                        <li><a href="#travel-tips">Travel Tips</a></li>
+                        <li><a href="#accommodation">Accommodation</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-map-marker-alt contact-icon"></i>
+                            <div>Rajgir Tourism Office,<br>Near Hot Springs, Rajgir,<br>Bihar 803116</div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone contact-icon"></i>
+                            <div>+91 6112 255 255</div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope contact-icon"></i>
+                            <div>info@rajgirtourism.com</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Rajgir Tourism. All Rights Reserved. | Designed for the promotion of tourism in Rajgir, Bihar</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Add shadow to header on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if(window.scrollY > 50) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
